@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Backgammon — 718labs</title>
+<meta name="description" content="Two-player pass-and-play backgammon in the browser: dice, hits, bar entry, bearing off, pip counts, undo, and offline install.">
+<meta name="theme-color" content="#0F172A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Backgammon">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./src/styles/tokens.css?v=20261223-bg00001">
+<link rel="stylesheet" href="./src/styles/app.css?v=20261223-bg00001">
+</head>
+<body data-theme="wood">
+<main class="wrap">
+  <header class="top">
+    <div>
+      <h1>Backgammon</h1>
+      <p class="sub">Two players, one board. Race home, hit blots, bear off first.</p>
+    </div>
+    <div class="top-actions">
+      <button id="soundBtn" class="icon-btn" type="button" aria-label="Toggle sound">🔊</button>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Change theme">🎨</button>
+      <button id="rulesBtn" class="icon-btn" type="button" aria-label="How to play">?</button>
+    </div>
+  </header>
+
+  <section class="players" aria-label="Players">
+    <div class="player-card" id="card-white">
+      <span class="disc disc-white" aria-hidden="true"></span>
+      <input id="name-white" class="name-input" maxlength="14" value="White" aria-label="White player name">
+      <span class="meta" id="meta-white"></span>
+    </div>
+    <div class="player-card" id="card-black">
+      <span class="disc disc-black" aria-hidden="true"></span>
+      <input id="name-black" class="name-input" maxlength="14" value="Black" aria-label="Black player name">
+      <span class="meta" id="meta-black"></span>
+    </div>
+  </section>
+
+  <p id="status" class="status" role="status"></p>
+
+  <section class="board" id="board" aria-label="Backgammon board"></section>
+
+  <section class="controls">
+    <div class="dice" id="dice" aria-label="Dice"></div>
+    <button id="rollBtn" class="primary" type="button">Roll dice</button>
+    <button id="passBtn" class="secondary" type="button" hidden>No moves — pass</button>
+    <button id="undoBtn" class="secondary" type="button">Undo move</button>
+    <button id="newBtn" class="secondary" type="button">New game</button>
+  </section>
+
+  <section class="panel">
+    <h2>Game</h2>
+    <p id="statsLine" class="muted"></p>
+    <ol id="log" class="log" aria-label="Move log"></ol>
+  </section>
+
+  <footer class="foot">718labs games · works offline after install · stats stay on this device</footer>
+</main>
+
+<dialog id="rulesDialog">
+  <h2>How to play</h2>
+  <p>Each player has 15 checkers. White moves counterclockwise toward the bottom-right home board; Black moves the other way toward the top-right. First to bear all 15 checkers off the board wins.</p>
+  <ul>
+    <li><strong>Roll and move:</strong> tap Roll, then tap one of your checkers — legal landing points glow. Each die is a separate move. Doubles are played four times.</li>
+    <li><strong>Blocked points:</strong> you cannot land on a point held by two or more opposing checkers.</li>
+    <li><strong>Hit:</strong> land on a single opposing checker (a blot) and it goes to the bar in the middle.</li>
+    <li><strong>Bar first:</strong> checkers on the bar must re-enter in the opponent's home board before you move anything else.</li>
+    <li><strong>Bear off:</strong> once all your checkers are in your home board, roll the exact number to take a checker off (a higher roll works only from your highest occupied point).</li>
+    <li><strong>Use both dice:</strong> if both numbers can be played, you must play both; if only one can, it must be the higher number. The game enforces this.</li>
+    <li><strong>Pip count</strong> is your total distance left to travel — lower is ahead.</li>
+    <li><strong>Gammon:</strong> win before your opponent bears any checker off. <strong>Backgammon:</strong> also leave them with a checker on the bar or in your home board.</li>
+    <li>No doubling cube in this version — friendly stakes only.</li>
+  </ul>
+  <h3>Install on your phone</h3>
+  <ul>
+    <li><strong>Android:</strong> tap the Install app button if it appears, or use the browser menu → Install app.</li>
+    <li><strong>iPhone/iPad (Safari):</strong> tap Share → Add to Home Screen.</li>
+    <li><strong>Desktop Chrome/Edge:</strong> click the install icon in the address bar.</li>
+    <li>Installed games open full-screen, work offline, and stats stay on your device.</li>
+  </ul>
+  <form method="dialog"><button class="primary" type="submit">Close</button></form>
+</dialog>
+
+<dialog id="winDialog">
+  <h2 id="winTitle">Winner</h2>
+  <p id="winText"></p>
+  <div class="dialog-actions">
+    <button id="rematchBtn" class="primary" type="button">Rematch</button>
+    <form method="dialog"><button class="secondary" type="submit">Review board</button></form>
+  </div>
+</dialog>
+
+<script type="module" src="./src/app.js?v=20261223-bg00001"></script>
+<script type="module" src="./src/pwa.js?v=20261223-bg00001"></script>
+</body>
+</html>
